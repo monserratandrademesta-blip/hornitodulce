@@ -18,7 +18,7 @@
 <body>
 
     <header class="encabezado">
-        <a href="index.html" class="logo">
+        <a href="index.php" class="logo">
             <span class="logo-icono">LC</span>
             <span>
                 <strong>LEVADURA CRIMINAL</strong>
@@ -27,9 +27,9 @@
         </a>
 
         <nav class="navegacion">
-            <a href="index.html">Inicio</a>
+            <a href="index.php">Inicio</a>
             <a href="caja.php">Caja</a>
-            <a href="pedido.html">Pedidos web</a>
+            <a href="pedido.php">Pedidos web</a>
             <a href="services/usuario.php?req=logout" class="salir">Cerrar sesión</a>
         </nav>
     </header>
