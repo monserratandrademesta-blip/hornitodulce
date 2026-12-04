@@ -1,0 +1,455 @@
+:root {
+    --crema: #f4ebdd;
+    --papel: #fffaf1;
+    --verde: #344a38;
+    --verde-claro: #66745a;
+    --rojo: #853f35;
+    --mostaza: #d5b979;
+    --texto: #352e27;
+    --suave: #786c5d;
+    --borde: #ded0bb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Franja superior */
+
+.barra {
+    height: 6px;
+    background: var(--rojo);
+}
+
+.aviso {
+    padding: 8px 15px;
+    background: var(--verde);
+    color: var(--crema);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Navegación */
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 6%;
+    background: var(--papel);
+    border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.sello {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border: 1px solid var(--verde);
+    border-radius: 50%;
+    color: var(--verde);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.nombre-marca {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.submarca {
+    margin-top: 5px;
+    color: var(--rojo);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.enlaces {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.enlaces a {
+    color: var(--texto);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.enlaces a:hover {
+    color: var(--rojo);
+}
+
+.enlaces a:last-child {
+    padding: 9px 13px;
+    border: 1px solid var(--verde);
+}
+
+/* Contenido principal */
+
+.contenedor {
+    width: min(1120px, 90%);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.seccion {
+    padding-top: 38px;
+    padding-bottom: 45px;
+}
+
+.etiqueta {
+    margin: 0 0 9px;
+    color: var(--rojo);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1,
+h2 {
+    color: var(--verde);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(34px, 5vw, 49px);
+    line-height: 1.2;
+}
+
+.rosa {
+    color: var(--rojo);
+}
+
+.texto-suave {
+    margin: 0;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+/* Estadísticas */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0 35px;
+}
+
+.estadistica {
+    padding: 23px;
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--verde);
+}
+
+.estadistica:nth-child(2) {
+    border-top-color: var(--mostaza);
+}
+
+.estadistica:nth-child(3) {
+    border-top-color: var(--rojo);
+}
+
+.estadistica span {
+    display: block;
+    color: var(--suave);
+    font-size: 12px;
+}
+
+.estadistica strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--verde);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: normal;
+}
+
+/* Panel de comandas */
+
+.panel {
+    padding: 27px;
+    background: var(--papel);
+    border: 1px solid var(--borde);
+}
+
+.encabezado-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.encabezado-panel .etiqueta {
+    margin-bottom: 5px;
+}
+
+.encabezado-panel h2 {
+    margin: 0;
+    font-size: 29px;
+}
+
+.estado {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #e9decc;
+    color: var(--verde);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Búsqueda y botones */
+
+.herramientas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.herramientas input {
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    padding: 11px 13px;
+    background: #fffdf8;
+    border: 1px solid var(--borde);
+    border-radius: 0;
+    color: var(--texto);
+    font: inherit;
+    font-size: 12px;
+}
+
+.herramientas input:focus {
+    outline: 2px solid var(--verde-claro);
+    outline-offset: 1px;
+}
+
+.btn {
+    min-height: 43px;
+    padding: 11px 19px;
+    background: var(--verde);
+    border: 1px solid var(--verde);
+    border-radius: 0;
+    color: var(--papel);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
+}
+
+/* Lista de pedidos */
+
+#listaComandas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.vacio {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 35px 18px;
+    background: #f5eee3;
+    border: 1px dashed var(--borde);
+    color: var(--suave);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Estilos para las comandas que agregaremos con JavaScript */
+
+.comanda {
+    padding: 20px;
+    background: #fffdf8;
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--verde);
+}
+
+.comanda h3 {
+    margin: 0 0 10px;
+    color: var(--verde);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.comanda p,
+.comanda li {
+    color: var(--suave);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.comanda .total {
+    color: var(--rojo);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.comanda select {
+    width: 100%;
+    min-height: 40px;
+    margin: 8px 0;
+    padding: 9px;
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+}
+
+.comanda button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Franja decorativa */
+
+.banda {
+    margin-top: 30px;
+    padding: 30px;
+    background: #e9decc;
+    border-left: 4px solid var(--rojo);
+}
+
+.banda .etiqueta {
+    margin-bottom: 8px;
+}
+
+.banda h2 {
+    margin: 0 0 9px;
+    font-size: 31px;
+}
+
+.banda p:last-child {
+    max-width: 570px;
+    margin-bottom: 0;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+/* Pie de página */
+
+.pie {
+    padding: 27px 6%;
+    background: var(--verde);
+    color: var(--crema);
+    text-align: center;
+}
+
+.pie strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.pie p {
+    margin: 6px 0 0;
+    color: #e4dac9;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 760px) {
+    .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px 5%;
+    }
+
+    .enlaces {
+        gap: 13px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .estadistica {
+        padding: 18px;
+    }
+
+    #listaComandas {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .banda {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 440px) {
+    .contenedor {
+        width: 92%;
+    }
+
+    .nombre-marca {
+        font-size: 15px;
+    }
+
+    .enlaces {
+        gap: 11px;
+    }
+
+    .enlaces a {
+        font-size: 11px;
+    }
+
+    .herramientas {
+        flex-direction: column;
+    }
+
+    .herramientas .btn {
+        width: 100%;
+    }
+
+    .encabezado-panel h2 {
+        font-size: 25px;
+    }
+}
