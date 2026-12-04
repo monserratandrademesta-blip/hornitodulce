@@ -18,6 +18,13 @@
 
         break;
 
+        case "logout":
+
+            $logUsuario = new Usuario("", "");
+            $logUsuario->logout();
+
+        break;
+
         default:
         break;
     }
