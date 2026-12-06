@@ -1,36 +1,18 @@
+<?php
+session_start();
+
+if(!isset($_SESSION['usu'])){
+    header("Location: login.php");
+    die();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Levadura Criminal | Pizza con actitud</title>
-
-    <script>
-        (function () {
-            let sesion = null;
-
-            try {
-                sesion = JSON.parse(
-                    localStorage.getItem("levaduraCriminalSesion")
-                );
-            } catch (error) {
-                localStorage.removeItem("levaduraCriminalSesion");
-            }
-
-            const rol = sesion?.role || sesion?.rol;
-
-            if (!sesion) {
-                window.location.replace("login.html");
-            } else if (rol === "admin") {
-                window.location.replace("admin.html");
-            } else if (rol === "trabajador") {
-                window.location.replace("caja.html");
-            } else if (rol !== "cliente") {
-                localStorage.removeItem("levaduraCriminalSesion");
-                window.location.replace("login.html");
-            }
-        })();
-    </script>
 
     <link rel="stylesheet" href="css/estilo.css">
 </head>
@@ -50,7 +32,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#menu">Menú</a>
         <a href="pedido.html">Mi pedido <span id="contadorCarrito"></span></a>
-        <a href="#" id="cerrarSesion">Cerrar sesión</a>
+        <a href="services/salir.php">Cerrar sesión</a>
     </nav>
 </header>
 
@@ -104,9 +86,7 @@
                         <span class="price">$149</span>
                     </div>
 
-                    <p>
-                        Pepperoni, queso mozzarella y salsa de tomate.
-                    </p>
+                    <p>Pepperoni, queso mozzarella y salsa de tomate.</p>
 
                     <button class="add" type="button"
                         data-nombre="La Pepperoni"
@@ -127,9 +107,7 @@
                         <span class="price">$159</span>
                     </div>
 
-                    <p>
-                        Jamón, piña y queso fundido.
-                    </p>
+                    <p>Jamón, piña y queso fundido.</p>
 
                     <button class="add" type="button"
                         data-nombre="La Hawaiana"
@@ -150,9 +128,7 @@
                         <span class="price">$169</span>
                     </div>
 
-                    <p>
-                        Cuatro quesos y una costra irresistible.
-                    </p>
+                    <p>Cuatro quesos y una costra irresistible.</p>
 
                     <button class="add" type="button"
                         data-nombre="Quattro Formaggi"
@@ -176,54 +152,69 @@
 
 <footer class="footer">
     <strong>LEVADURA CRIMINAL</strong>
-    <p>PIZZA CON ACTITUD · HECHA EN MÉXICO · © 2026</p>
+    <p>PIZZA CON ACTITUD · HECHA EN MÉXICO · ©2026</p>
 </footer>
 
 <script>
+
     const CLAVE_CARRITO = "levaduraCriminalCarrito";
 
     function obtenerCarrito() {
+
         try {
             const carrito = JSON.parse(
                 localStorage.getItem(CLAVE_CARRITO) || "[]"
             );
 
             return Array.isArray(carrito) ? carrito : [];
-        } catch {
+
+        } catch (error) {
             return [];
         }
     }
 
     function actualizarContador() {
-        const cantidad = obtenerCarrito().reduce(
-            (total, producto) =>
-                total + Number(producto.cantidad || 0),
-            0
-        );
+
+        const carrito = obtenerCarrito();
+
+        let cantidad = 0;
+
+        carrito.forEach(function(producto) {
+            cantidad = cantidad + Number(producto.cantidad);
+        });
 
         document.getElementById("contadorCarrito").textContent =
-            cantidad ? `(${cantidad})` : "";
+            cantidad ? "(" + cantidad + ")" : "";
     }
 
-    document.querySelectorAll(".add").forEach(boton => {
-        boton.addEventListener("click", () => {
+    document.querySelectorAll(".add").forEach(function(boton) {
+
+        boton.addEventListener("click", function() {
+
             const nombre = boton.dataset.nombre;
             const precio = Number(boton.dataset.precio);
 
             const carrito = obtenerCarrito();
 
-            const existente = carrito.find(
-                producto => producto.nombre === nombre
-            );
+            let encontrado = false;
 
-            if (existente) {
-                existente.cantidad++;
-            } else {
+            carrito.forEach(function(producto) {
+
+                if(producto.nombre == nombre) {
+                    producto.cantidad++;
+                    encontrado = true;
+                }
+
+            });
+
+            if(encontrado == false) {
+
                 carrito.push({
-                    nombre,
-                    precio,
+                    nombre: nombre,
+                    precio: precio,
                     cantidad: 1
                 });
+
             }
 
             localStorage.setItem(
@@ -234,18 +225,14 @@
             actualizarContador();
 
             document.getElementById("mensajeCarrito").textContent =
-                `${nombre} se agregó a tu pedido.`;
+                nombre + " se agregó a tu pedido.";
+
         });
-    });
 
-    document.getElementById("cerrarSesion").addEventListener("click", event => {
-        event.preventDefault();
-
-        localStorage.removeItem("levaduraCriminalSesion");
-        window.location.replace("login.html");
     });
 
     actualizarContador();
+
 </script>
 
 </body>
