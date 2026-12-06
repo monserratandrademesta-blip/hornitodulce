@@ -83,7 +83,7 @@ $total = 0;
         </section>
     </main>
     <footer class="footer">
-        <span>LEVADURA CRIMINAL · MASA, QUESO Y REBELDÍA · Derechos Reservados IngAtzir&copy;</span>
+        <span>LEVADURA CRIMINAL · MASA, QUESO Y REBELDÍA · Derechos Reservados Ing.Monserrat Ing.Melany Ing.Atziri Ing.Diego&copy;</span>
     </footer>
 </body>
 </html>
