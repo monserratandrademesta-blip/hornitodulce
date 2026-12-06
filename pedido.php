@@ -1,5 +1,6 @@
 <?php
-// Estructura básica PHP similar a la de clase
+session_start();
+$total = 0;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -10,14 +11,12 @@
     <link rel="stylesheet" href="css/pedido.css">
 </head>
 <body>
-
     <header class="nav">
         <a href="index.php" class="brand">
             <span class="brandmark">LC</span>
             <span class="brandname">LEVADURA CRIMINAL</span>
             <span class="brandtag">PIZZA CON ACTITUD</span>
         </a>
-
         <nav class="navlinks">
             <a href="index.php">Inicio</a>
             <a href="index.php#menu">Menú</a>
@@ -25,67 +24,66 @@
             <a href="pedido.php">Mi pedido</a>
         </nav>
     </header>
-
     <main class="pedido-page">
         <section class="pedido-intro">
             <p class="kicker">¡DEL HORNO A TU CASA!</p>
             <h1>Arma tu pedido.</h1>
             <p>Elige tus pizzas, dinos dónde entregarlas y deja que nosotros hagamos lo demás.</p>
         </section>
-
         <section class="pedido-card">
             <h2>Tu selección</h2>
             <p class="pedido-sub">Estas son las pizzas que vas a disfrutar.</p>
-
-            <p id="listaPedido" class="pedido-vacio">
-                Todavía no agregas pizzas. ¡Regresa al menú y elige tus favoritas!
-            </p>
-
+            <?php
+            if(isset($_SESSION['carrito']) && count($_SESSION['carrito']) > 0){
+                foreach($_SESSION['carrito'] as $pizza){
+                    $subtotal = $pizza['precio'] * $pizza['cantidad'];
+                    $total = $total + $subtotal;
+                    echo "<p>";
+                    echo $pizza['nombre'];
+                    echo " x " . $pizza['cantidad'];
+                    echo " - $" . number_format($subtotal, 2);
+                    echo "</p>";
+                }
+            }
+            else{
+                echo '<p class="pedido-vacio">Todavía no agregas pizzas. ¡Regresa al menú y elige tus favoritas!</p>';
+            }
+            ?>
             <p class="pedido-total">
                 <span>TOTAL</span>
-                <span id="totalPedido">$0.00</span>
+                <span>$<?php echo number_format($total, 2); ?></span>
             </p>
-
             <a href="index.php#menu" class="btn btn-secundario">
                 + Agregar pizzas
             </a>
         </section>
-
         <section class="pedido-card">
             <h2>¿A dónde lo llevamos?</h2>
             <p class="pedido-sub">No necesitas crear una cuenta para pedir.</p>
-
             <form method="POST" action="services/pedido.php">
                 <fieldset>
                     <legend>Datos de entrega</legend>
-
                     <label for="nombre">Tu nombre</label>
                     <input type="text" id="nombre" name="nombre"
                         placeholder="¿Cómo te llamas?" required>
-
                     <label for="direccion">Dirección de entrega</label>
                     <input type="text" id="direccion" name="direccion"
                         placeholder="Calle, número y colonia" required>
-
                     <label for="telefono">Teléfono de contacto</label>
                     <input type="tel" id="telefono" name="telefono"
                         placeholder="Tu número de teléfono"
                         inputmode="tel" pattern="[0-9 +()-]{10,20}" required>
-
                     <label for="indicaciones">Referencias</label>
                     <textarea id="indicaciones" name="indicaciones"
                         placeholder="Color de la casa, entre calles, etc."
                         rows="3"></textarea>
                 </fieldset>
-
                 <input type="submit" value="CONFIRMAR PEDIDO" name="req" class="btn btn-principal">
             </form>
         </section>
     </main>
-
     <footer class="footer">
         <span>LEVADURA CRIMINAL · MASA, QUESO Y REBELDÍA · Derechos Reservados IngAtzir&copy;</span>
     </footer>
-
 </body>
 </html>

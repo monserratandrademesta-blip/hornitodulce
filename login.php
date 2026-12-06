@@ -74,6 +74,12 @@
 
         </form>
 
+        <br>
+
+        <form method="POST" action="registrar.php">
+            <input class="btn registro-submit" type="submit" value="Crear nuevo usuario">
+        </form>
+
     </section>
 </main>
 

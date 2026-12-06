@@ -8,6 +8,7 @@
     require_once("../classes/Usuario.class.php");
 
     switch($_REQUEST['req']){
+
         case "Login":
 
             $usu = $_REQUEST["usu"];
@@ -15,6 +16,17 @@
 
             $logUsuario = new Usuario($usu, $pass);
             $logUsuario->login();
+
+        break;
+
+        case "Registro":
+
+            $nombre = $_REQUEST["nombre"];
+            $usu = $_REQUEST["usu"];
+            $pass = $_REQUEST["pass"];
+
+            $nuevoUsuario = new Usuario($usu, $pass);
+            $nuevoUsuario->registrar($nombre);
 
         break;
 
