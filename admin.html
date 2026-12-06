@@ -1,12 +1,3 @@
-<?php
-
-    session_start();
-    if(!isset($_SESSION['usu'])){
-        header("refresh:0; url=login.php");
-        die();
-    }
-
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,7 +9,7 @@
 <body>
 
     <header class="encabezado">
-        <a href="index.php" class="logo">
+        <a href="index.html" class="logo">
             <span class="logo-icono">LC</span>
             <span>
                 <strong>LEVADURA CRIMINAL</strong>
@@ -27,10 +18,10 @@
         </a>
 
         <nav class="navegacion">
-            <a href="index.php">Inicio</a>
-            <a href="caja.php">Caja</a>
-            <a href="pedido.php">Pedidos web</a>
-            <a href="services/usuario.php?req=logout" class="salir">Cerrar sesión</a>
+            <a href="index.html">Inicio</a>
+            <a href="caja.html">Caja</a>
+            <a href="pedido.html">Pedidos web</a>
+            <a href="login.html" class="salir">Cerrar sesión</a>
         </nav>
     </header>
 
@@ -78,32 +69,32 @@
 
             <div class="herramientas">
 
-                <a href="caja.php" class="herramienta">
+                <a href="caja.html" class="herramienta">
                     <span class="herramienta-numero">01 / CAJA</span>
                     <h3>Ventas y comandas</h3>
                     <p>Consulta pedidos y gestiona las ventas del local.</p>
-                    <span class="enlace">Abrir caja </span>
+                    <span class="enlace">Abrir caja ↗</span>
                 </a>
 
                 <a href="pedido.html" class="herramienta">
                     <span class="herramienta-numero">02 / INTERNET</span>
                     <h3>Pedidos en línea</h3>
                     <p>Revisa el flujo de pedidos realizados desde la web.</p>
-                    <span class="enlace">Ver pedidos </span>
+                    <span class="enlace">Ver pedidos ↗</span>
                 </a>
 
                 <a href="personal.html" class="herramienta">
                     <span class="herramienta-numero">03 / EQUIPO</span>
                     <h3>Personal</h3>
                     <p>Consulta y administra las cuentas de los trabajadores.</p>
-                    <span class="enlace">Administrar personal </span>
+                    <span class="enlace">Administrar personal ↗</span>
                 </a>
 
                 <a href="reportes.html" class="herramienta">
                     <span class="herramienta-numero">04 / RESULTADOS</span>
                     <h3>Reportes</h3>
                     <p>Prepara consultas de ventas y actividad del negocio.</p>
-                    <span class="enlace">Ver reportes </span>
+                    <span class="enlace">Ver reportes ↗</span>
                 </a>
 
             </div>

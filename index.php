@@ -14,7 +14,7 @@ if(!isset($_SESSION['usu'])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Levadura Criminal | Pizza con actitud</title>
 
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="../css/index.css">
 </head>
 
 <body>
@@ -29,9 +29,9 @@ if(!isset($_SESSION['usu'])){
     </a>
 
     <nav class="navlinks">
-        <a href="#inicio">Inicio</a>
-        <a href="#menu">Menú</a>
-        <a href="pedido.html">Mi pedido <span id="contadorCarrito"></span></a>
+       <a href="index.php#inicio">Inicio</a>
+    <a href="index.php#menu">Menú</a>
+    <a href="services/pedido.php">Mi pedido <span id="contadorCarrito"></span></a>
         <a href="services/salir.php">Cerrar sesión</a>
     </nav>
 </header>
@@ -143,7 +143,7 @@ if(!isset($_SESSION['usu'])){
         <p id="mensajeCarrito" class="mensaje-carrito" role="status"></p>
 
         <div class="menu-action">
-            <a class="btn" href="pedido.html">Ver mi pedido</a>
+            <a class="btn" href="services/pedido.phpl">Ver mi pedido</a>
         </div>
 
     </section>
