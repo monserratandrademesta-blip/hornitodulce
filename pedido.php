@@ -1,6 +1,13 @@
 <?php
 session_start();
 $total = 0;
+
+$mensaje = "";
+
+if(isset($_SESSION['mensaje'])){
+    $mensaje = $_SESSION['mensaje'];
+    unset($_SESSION['mensaje']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -26,6 +33,12 @@ $total = 0;
     </header>
 
     <main class="pedido-page">
+
+        <?php if($mensaje != ""): ?>
+            <p class="mensaje-carrito">
+                <?php echo htmlspecialchars($mensaje); ?>
+            </p>
+        <?php endif; ?>
 
         <section class="pedido-intro">
             <p class="kicker">¡DEL HORNO A TU CASA!</p>

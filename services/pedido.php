@@ -23,5 +23,6 @@ $_SESSION['pedido'] = [
     'indicaciones' => $indicaciones,
 ];
 
-header('Location: ../aceptado.php');
+$_SESSION['mensaje'] = "¡Tu pedido está en proceso! Gracias por elegirnos.";
+header('Location: ../pedido.php');
 die();
