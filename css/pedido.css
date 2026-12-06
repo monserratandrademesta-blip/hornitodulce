@@ -190,3 +190,40 @@ input[type="submit"] {
         font-size: 11px;
     }
 }
+/* PRODUCTOS DEL PEDIDO */
+
+.pizza-seleccionada {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ded0bb;
+}
+
+.pizza-detalle p {
+    margin: 7px 0;
+}
+
+.btn-eliminar {
+    padding: 10px 16px;
+    background-color: #853f35;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.btn-eliminar:hover {
+    background-color: #344a38;
+}
+
+@media (max-width: 500px) {
+    .pizza-seleccionada {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
