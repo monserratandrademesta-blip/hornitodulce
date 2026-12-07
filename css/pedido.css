@@ -1,92 +1,73 @@
-:root {
-    --fondo: #f4ebdd;
-    --papel: #fffaf1;
-    --verde: #344a38;
-    --verde-claro: #66745a;
-    --rojo: #853f35;
-    --mostaza: #d5b979;
-    --texto: #352e27;
-    --gris: #786c5d;
-    --borde: #ded0bb;
-}
-
-* {
+*{
+    margin: 0px;
+    padding: 0px;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
+body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--fondo);
-    color: var(--texto);
+    background: #F4EBDD;
+    color: #352E27;
     font-family: Georgia, "Times New Roman", serif;
 }
 
-a {
+a{
     color: inherit;
     text-decoration: none;
 }
 
-.topline {
+.topline{
     height: 7px;
-    background: var(--rojo);
-    flex-shrink: 0;
+    background: #853F35;
 }
 
-/* Navegación */
-
-.nav {
+.nav{
     min-height: 88px;
     padding: 17px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    background: var(--papel);
-    border-bottom: 1px solid var(--borde);
+    background: #FFFAF1;
+    border-bottom: 1px solid #DED0BB;
 }
 
-.brand {
+.brand{
     display: flex;
     align-items: center;
     gap: 13px;
 }
 
-.brandmark {
+.brandmark{
     width: 52px;
     height: 52px;
     display: grid;
     place-items: center;
-    flex-shrink: 0;
-    border: 2px solid var(--rojo);
+    border: 2px solid #853F35;
     border-radius: 50%;
-    color: var(--rojo);
+    color: #853F35;
     font-size: 20px;
     font-weight: bold;
 }
 
-.brandname {
-    color: var(--verde);
+.brandname{
+    color: #344A38;
     font-size: 19px;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
-.brandtag {
+.brandtag{
     margin-top: 5px;
-    color: var(--gris);
+    color: #786C5D;
     font-family: Arial, sans-serif;
     font-size: 10px;
     letter-spacing: 2px;
 }
 
-.navlinks {
+.navlinks{
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -95,138 +76,128 @@ a {
     font-size: 13px;
 }
 
-.navlinks a {
-    transition: color 0.2s ease;
+.navlinks a{
+    transition: color 0.2s;
 }
 
-.navlinks a:hover {
-    color: var(--rojo);
+.navlinks a:hover{
+    color: #853F35;
 }
 
-/* Contenido principal */
-
-.pedido-page {
+.pedido-page{
     width: 100%;
     max-width: 1240px;
-    margin: 0 auto;
+    margin: 0px auto;
     padding: 55px 30px 75px;
     flex: 1;
 }
 
-.pedido-intro {
+.pedido-intro{
     max-width: 720px;
-    margin: 0 auto 42px;
+    margin: 0px auto 42px;
     text-align: center;
 }
 
-.kicker {
-    margin: 0 0 13px;
-    color: var(--rojo);
+.kicker{
+    margin-bottom: 13px;
+    color: #853F35;
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 2.5px;
 }
 
-.pedido-intro h1 {
-    margin: 0 0 17px;
-    color: var(--verde);
-    font-size: clamp(36px, 5vw, 52px);
+.pedido-intro h1{
+    margin-bottom: 17px;
+    color: #344A38;
+    font-size: 52px;
     font-weight: normal;
     line-height: 1.15;
 }
 
-.pedido-intro > p:last-child {
+.pedido-intro > p:last-child{
     max-width: 590px;
-    margin: 0 auto;
-    color: var(--gris);
+    margin: 0px auto;
+    color: #786C5D;
     font-size: 16px;
     line-height: 1.8;
 }
 
-/* Dos columnas */
-
-.pedido-layout {
+.pedido-layout{
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 27px;
 }
 
-.pedido-card {
-    min-width: 0;
+.pedido-card{
     padding: 30px;
-    background: var(--papel);
-    border: 1px solid var(--borde);
-    border-top: 4px solid var(--verde);
+    background: #FFFAF1;
+    border: 1px solid #DED0BB;
+    border-top: 4px solid #344A38;
     border-radius: 3px;
-    box-shadow: 0 10px 25px rgba(53, 46, 39, 0.05);
+    box-shadow: 0px 10px 25px rgba(53, 46, 39, 0.05);
 }
 
-.pedido-card h2 {
-    margin: 0 0 9px;
-    color: var(--verde);
+.pedido-card h2{
+    margin-bottom: 9px;
+    color: #344A38;
     font-size: 26px;
     font-weight: normal;
 }
 
-.pedido-sub {
-    margin: 0 0 25px;
-    color: var(--gris);
+.pedido-sub{
+    margin-bottom: 25px;
+    color: #786C5D;
     font-size: 14px;
     line-height: 1.7;
 }
 
-/* Lista de pizzas */
-
-.lista-pedido {
+.lista-pedido{
     min-height: 150px;
-    padding: 17px 0;
-    border-top: 1px solid var(--borde);
-    border-bottom: 1px solid var(--borde);
+    padding: 17px 0px;
+    border-top: 1px solid #DED0BB;
+    border-bottom: 1px solid #DED0BB;
 }
 
-.pedido-vacio {
-    margin: 0;
+.pedido-vacio{
     padding: 30px 12px;
-    color: var(--gris);
+    color: #786C5D;
     text-align: center;
     font-size: 14px;
     line-height: 1.8;
 }
 
-/* Elementos que puede insertar pedido.js */
-
 .item-pedido,
 .producto-pedido,
-.pedido-item {
+.pedido-item{
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--borde);
+    padding: 15px 0px;
+    border-bottom: 1px solid #DED0BB;
 }
 
 .item-pedido:last-child,
 .producto-pedido:last-child,
-.pedido-item:last-child {
+.pedido-item:last-child{
     border-bottom: none;
 }
 
 .item-pedido h3,
 .producto-pedido h3,
-.pedido-item h3 {
-    margin: 0 0 7px;
-    color: var(--verde);
+.pedido-item h3{
+    margin-bottom: 7px;
+    color: #344A38;
     font-size: 16px;
 }
 
 .item-pedido p,
 .producto-pedido p,
-.pedido-item p {
-    margin: 4px 0;
-    color: var(--gris);
+.pedido-item p{
+    margin: 4px 0px;
+    color: #786C5D;
     font-family: Arial, sans-serif;
     font-size: 13px;
     line-height: 1.6;
@@ -234,45 +205,43 @@ a {
 
 .item-pedido button,
 .producto-pedido button,
-.pedido-item button {
+.pedido-item button{
     padding: 7px 10px;
-    border: 1px solid var(--borde);
+    border: 1px solid #DED0BB;
     border-radius: 2px;
     background: transparent;
-    color: var(--rojo);
+    color: #853F35;
     cursor: pointer;
 }
 
 .item-pedido button:hover,
 .producto-pedido button:hover,
-.pedido-item button:hover {
-    background: #f0e2d4;
+.pedido-item button:hover{
+    background: #F0E2D4;
 }
 
-.pedido-total {
+.pedido-total{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    padding: 23px 0;
+    padding: 23px 0px;
 }
 
-.pedido-total span {
-    color: var(--gris);
+.pedido-total span{
+    color: #786C5D;
     font-family: Arial, sans-serif;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
-.pedido-total strong {
-    color: var(--rojo);
+.pedido-total strong{
+    color: #853F35;
     font-size: 28px;
 }
 
-/* Botones */
-
-.btn {
+.btn{
     min-height: 47px;
     padding: 14px 19px;
     display: inline-flex;
@@ -286,185 +255,100 @@ a {
     letter-spacing: 1px;
     text-align: center;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    transition: 0.2s;
 }
 
-.btn-principal {
+.btn-principal{
     width: 100%;
-    background: var(--verde);
-    color: var(--papel);
-    border-color: var(--verde);
+    background: #344A38;
+    color: #FFFAF1;
+    border-color: #344A38;
 }
 
-.btn-principal:hover {
-    background: var(--rojo);
-    border-color: var(--rojo);
+.btn-principal:hover{
+    background: #853F35;
+    border-color: #853F35;
 }
 
-.btn-secundario {
+.btn-secundario{
     width: 100%;
     background: transparent;
-    color: var(--verde);
-    border-color: var(--verde);
+    color: #344A38;
+    border-color: #344A38;
 }
 
-.btn-secundario:hover {
-    background: var(--verde);
-    color: var(--papel);
+.btn-secundario:hover{
+    background: #344A38;
+    color: #FFFAF1;
 }
 
-/* Formulario de entrega */
-
-#formPedido {
+#formPedido{
     display: flex;
     flex-direction: column;
 }
 
-#formPedido label {
-    margin: 0 0 8px;
-    color: var(--texto);
+#formPedido label{
+    margin-bottom: 8px;
+    color: #352E27;
     font-family: Arial, sans-serif;
     font-size: 12px;
     font-weight: bold;
 }
 
 #formPedido input,
-#formPedido textarea {
+#formPedido textarea{
     width: 100%;
-    margin: 0 0 19px;
+    margin-bottom: 19px;
     padding: 13px;
-    border: 1px solid var(--borde);
+    border: 1px solid #DED0BB;
     border-radius: 2px;
     outline: none;
-    background: #fffdf8;
-    color: var(--texto);
+    background: #FFFDF8;
+    color: #352E27;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-#formPedido input {
+#formPedido input{
     min-height: 46px;
 }
 
-#formPedido textarea {
+#formPedido textarea{
     min-height: 95px;
     resize: vertical;
     line-height: 1.6;
 }
 
 #formPedido input:focus,
-#formPedido textarea:focus {
-    border-color: var(--verde-claro);
-    box-shadow: 0 0 0 3px rgba(102, 116, 90, 0.12);
+#formPedido textarea:focus{
+    border-color: #66745A;
 }
 
-#formPedido input::placeholder,
-#formPedido textarea::placeholder {
-    color: #a59a8b;
-}
-
-.mensaje-pedido {
-    margin: 0 0 14px;
-    color: var(--rojo);
+.mensaje-pedido{
+    margin-bottom: 14px;
+    color: #853F35;
     font-family: Arial, sans-serif;
     font-size: 13px;
     line-height: 1.6;
 }
 
-/* Pie de página */
-
-.footer {
+.footer{
     padding: 27px 20px;
-    background: var(--verde);
-    color: var(--papel);
+    background: #344A38;
+    color: #FFFAF1;
     text-align: center;
 }
 
-.footer strong {
+.footer strong{
     font-size: 15px;
     letter-spacing: 2px;
 }
 
-.footer p {
-    margin: 9px 0 0;
-    color: #e0d7c6;
+.footer p{
+    margin-top: 9px;
+    color: #E0D7C6;
     font-family: Arial, sans-serif;
     font-size: 10px;
     letter-spacing: 1.5px;
     line-height: 1.8;
-}
-
-/* Adaptación para celulares */
-
-@media (max-width: 850px) {
-    .nav {
-        padding: 16px 5%;
-        flex-wrap: wrap;
-    }
-
-    .navlinks {
-        gap: 17px;
-    }
-
-    .pedido-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .pedido-page {
-        max-width: 680px;
-        padding: 40px 20px 55px;
-    }
-}
-
-@media (max-width: 480px) {
-    .nav {
-        gap: 15px;
-    }
-
-    .brandmark {
-        width: 44px;
-        height: 44px;
-        font-size: 17px;
-    }
-
-    .brandname {
-        font-size: 14px;
-    }
-
-    .brandtag {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .navlinks {
-        width: 100%;
-        justify-content: center;
-        gap: 14px;
-        font-size: 12px;
-    }
-
-    .pedido-page {
-        padding: 32px 14px 40px;
-    }
-
-    .pedido-intro {
-        margin-bottom: 28px;
-    }
-
-    .pedido-intro h1 {
-        font-size: 36px;
-    }
-
-    .pedido-intro > p:last-child {
-        font-size: 14px;
-    }
-
-    .pedido-card {
-        padding: 22px 18px;
-    }
-
-    .pedido-card h2 {
-        font-size: 23px;
-    }
 }

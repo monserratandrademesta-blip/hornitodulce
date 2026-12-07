@@ -74,12 +74,18 @@
 
         </form>
 
+        <br>
+
+        <form method="POST" action="registrar.php">
+            <input class="btn registro-submit" type="submit" value="Crear nuevo usuario">
+        </form>
+
     </section>
 </main>
 
 <footer class="footer">
     <strong>LEVADURA CRIMINAL</strong>
-    <p>PIZZA CON ACTITUD · HECHA EN MÉXICO · &copy;2026 | IngMelany&copy;</p>
+    <p>PIZZA CON ACTITUD · HECHA EN MÉXICO · &copy;2026 | Ing.Monserrat Ing.Melany Ing.Atziri Ing.Diego&copy;</p>
 </footer>
 
 </body>

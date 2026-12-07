@@ -11,6 +11,7 @@ if(!isset($_SESSION['usu'])){
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3;url=index.php">
     <title>Bienvenido</title>
 </head>
 <body>
