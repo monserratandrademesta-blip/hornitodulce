@@ -46,7 +46,7 @@ class Usuario{
         die();
     }
 
-    function registro($nombre){
+    function registrar($nombre){
 
         session_start();
 

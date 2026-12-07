@@ -142,7 +142,11 @@ if(isset($_SESSION['mensaje'])){
     </main>
 
     <footer class="footer">
+<<<<<<< HEAD
         <span>LEVADURA CRIMINAL · MASA, QUESO Y REBELDÍA&copy;</span>
+=======
+        <span>LEVADURA CRIMINAL · MASA, QUESO Y REBELDÍA · Derechos Reservados Ing.Monserrat Ing.Melany Ing.Atziri Ing.Diego&copy;</span>
+>>>>>>> ca7bf9583a709bc8b438b766f274f89a29493bf8
     </footer>
 
 </body>
