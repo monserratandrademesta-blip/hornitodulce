@@ -41,14 +41,46 @@ class Usuario{
 
         session_start();
 
+        // Administradora
+        if($this->usu == "mechita" && $this->pass == "54321"){
+
+            $_SESSION['usu'] = $this->usu;
+            $_SESSION['tipo'] = "admin";
+
+            header("Location: ../admin.php");
+            die();
+        }
+
+        // Empleada
+        if($this->usu == "mely" && $this->pass == "12345"){
+
+            $_SESSION['usu'] = $this->usu;
+            $_SESSION['tipo'] = "empleado";
+
+            header("Location: ../caja.php");
+            die();
+        }
+
+        // Cliente
+        if($this->usu == "atiziri" && $this->pass == "543210"){
+
+            $_SESSION['usu'] = $this->usu;
+            $_SESSION['tipo'] = "cliente";
+
+            header("Location: ../index.php");
+            die();
+        }
+
+        // Usuarios registrados
         if(isset($_SESSION['usu_registrado'])){
 
             if($this->usu == $_SESSION['usu_registrado'] && $this->pass == $_SESSION['pass_registrado']){
 
 >>>>>>> 27bf48f2deb56336e7debc198f31ff6206713b51
                 $_SESSION['usu'] = $this->usu;
+                $_SESSION['tipo'] = "cliente";
 
-                header("Location: ../aceptacion.php");
+                header("Location: ../index.php");
                 die();
 <<<<<<< HEAD
                 }
@@ -77,17 +109,6 @@ class Usuario{
             }
         }
 
-        $usulocal = "mely";
-        $passlocal = "12345";
-
-        if($this->usu == $usulocal && $this->pass == $passlocal){
-
-            $_SESSION['usu'] = $this->usu;
-
-            header("Location: ../aceptacion.php");
-            die();
-        }
-
         echo("Acceso Denegado...");
         http_response_code(401);
 
@@ -95,7 +116,7 @@ class Usuario{
         die();
     }
 
-    function registro($nombre){
+    function registrar($nombre){
 
         session_start();
 
