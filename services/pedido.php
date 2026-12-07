@@ -26,3 +26,5 @@ $_SESSION['pedido'] = [
 $_SESSION['mensaje'] = "¡Tu pedido está en proceso! Gracias por elegirnos.";
 header('Location: ../pedido.php');
 die();
+
+?>
