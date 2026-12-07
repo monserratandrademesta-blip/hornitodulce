@@ -1,28 +1,30 @@
 <?php
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ../pedido.php');
-    die();
-}
+$nombre = $_POST['nombre'];
+$direccion = $_POST['direccion'];
+$telefono = $_POST['telefono'];
+$indicaciones = $_POST['indicaciones'];
 
-$nombre       = trim($_POST['nombre'] ?? '');
-$direccion    = trim($_POST['direccion'] ?? '');
-$telefono     = trim($_POST['telefono'] ?? '');
-$indicaciones = trim($_POST['indicaciones'] ?? '');
+if($nombre == "" || $direccion == "" || $telefono == ""){
 
-if ($nombre === '' || $direccion === '' || $telefono === '') {
-    header('Location: ../rechazado.php');
+    header("refresh:0; url=../rechazado.php");
     die();
+
 }
 
 $_SESSION['pedido'] = [
-    'nombre'       => $nombre,
-    'direccion'    => $direccion,
-    'telefono'     => $telefono,
-    'indicaciones' => $indicaciones,
+    'nombre' => $nombre,
+    'direccion' => $direccion,
+    'telefono' => $telefono,
+    'indicaciones' => $indicaciones
 ];
 
-$_SESSION['mensaje'] = "¡Tu pedido está en proceso! Gracias por elegirnos.";
-header('Location: ../pedido.php');
+unset($_SESSION['carrito']);
+
+$_SESSION['pedido_exito'] = "si";
+
+header("refresh:0; url=../exito.php");
 die();
+
+?>

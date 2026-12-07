@@ -1,44 +1,45 @@
 <?php
 
-    if(!isset($_REQUEST['req'])){
-        header("refresh:0; url=../login.php");
-        die();
-    }
+if(!isset($_REQUEST['req'])){
+    header("refresh:0; url=../login.php");
+    die();
+}
 
-    require_once("../classes/Usuario.class.php");
+require_once("../classes/Usuario.class.php");
 
-    switch($_REQUEST['req']){
+switch($_REQUEST['req']){
 
-        case "Login":
+    case "Login":
 
-            $usu = $_REQUEST["usu"];
-            $pass = $_REQUEST["pass"];
+        $usu = $_REQUEST["usu"];
+        $pass = $_REQUEST["pass"];
 
-            $logUsuario = new Usuario($usu, $pass);
-            $logUsuario->login();
+        $logUsuario = new Usuario($usu, $pass);
+        $logUsuario->login();
 
-        break;
+    break;
 
-        case "Registro":
+    case "Registro":
 
-            $nombre = $_REQUEST["nombre"];
-            $usu = $_REQUEST["usu"];
-            $pass = $_REQUEST["pass"];
+        $nombre = $_REQUEST["nombre"];
+        $usu = $_REQUEST["usu"];
+        $pass = $_REQUEST["pass"];
 
-            $nuevoUsuario = new Usuario($usu, $pass);
-            $nuevoUsuario->registrar($nombre);
+        $nuevoUsuario = new Usuario($usu, $pass);
+        $nuevoUsuario->registrar($nombre);
 
-        break;
+    break;
 
-        case "logout":
+    case "logout":
 
-            $logUsuario = new Usuario("", "");
-            $logUsuario->logout();
+        $logUsuario = new Usuario("", "");
+        $logUsuario->logout();
 
-        break;
+    break;
 
-        default:
-        break;
-    }
+    default:
+        header("Location: ../login.php");
+    break;
+}
 
 ?>
