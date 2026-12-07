@@ -1,11 +1,12 @@
 /* GENERAL */
 
 * {
+    margin: 0px;
+    padding: 0px;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     background-color: #f4ebdd;
     color: #352e27;
     font-family: Georgia, serif;
@@ -23,8 +24,8 @@ img {
 /* MENU */
 
 .nav {
-    background-color: #fffaf1;
     padding: 20px 7%;
+    background-color: #fffaf1;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -43,9 +44,8 @@ img {
     border: 2px solid #853f35;
     border-radius: 50%;
     color: #853f35;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    text-align: center;
+    line-height: 46px;
     font-weight: bold;
 }
 
@@ -55,9 +55,9 @@ img {
 }
 
 .brandtag {
+    margin-top: 5px;
     color: #786c5d;
     font-size: 10px;
-    margin-top: 5px;
 }
 
 .navlinks a {
@@ -76,15 +76,14 @@ img {
     display: flex;
     align-items: center;
     padding: 60px 8%;
-    gap: 40px;
 }
 
 .hero-copy {
     width: 50%;
+    padding-right: 30px;
 }
 
-.eyebrow,
-.kicker {
+.eyebrow {
     color: #853f35;
     font-size: 10px;
     font-weight: bold;
@@ -94,6 +93,7 @@ img {
     color: #344a38;
     font-size: 50px;
     font-weight: normal;
+    margin: 20px 0px;
 }
 
 .hero h1 em {
@@ -112,11 +112,13 @@ img {
 
 .hero-photo img {
     height: 350px;
+    object-fit: cover;
 }
 
 .btn {
     display: inline-block;
     padding: 12px 20px;
+    margin-top: 15px;
     background-color: #853f35;
     color: white;
     border: none;
@@ -135,10 +137,17 @@ img {
     border-top: 1px solid #ded0bb;
 }
 
+.kicker {
+    color: #853f35;
+    font-size: 10px;
+    font-weight: bold;
+}
+
 .section h2 {
     color: #344a38;
     font-size: 35px;
     font-weight: normal;
+    margin: 15px 0px;
 }
 
 .section-head {
@@ -162,7 +171,7 @@ img {
     background-color: #fffaf1;
 }
 
-.product > img {
+.product img {
     height: 220px;
     object-fit: cover;
 }
@@ -186,6 +195,7 @@ img {
 .product-top h3 {
     color: #344a38;
     font-weight: normal;
+    margin: 15px 0px;
 }
 
 .price {
@@ -196,6 +206,7 @@ img {
 .product-info p {
     color: #786c5d;
     font-size: 13px;
+    margin-bottom: 15px;
 }
 
 .add {
@@ -230,6 +241,7 @@ img {
 .footer p {
     font-size: 10px;
     color: #d8d1c3;
+    margin-top: 10px;
 }
 
 /* CELULARES */
@@ -256,6 +268,7 @@ img {
 
     .hero {
         display: block;
+        padding: 30px 7%;
     }
 
     .hero-copy {
